@@ -2,7 +2,7 @@
 
 **研究与论文贡献者**　[@Joruno-c](https://github.com/Joruno-c) 和 [@Lycheenut24](https://github.com/Lycheenut24) 共同完成研究和论文撰写。
 
-[英文说明与表图页码](README.md) · [论文正文及附录](reference/manuscript.pdf) · [摘要与表格核验指南](reference/README.md)
+[英文说明与表图页码](README.md) · [论文正文及附录](reference/manuscript.pdf) · [摘要与表格核验指南](reference/README.md) · [BigQuery 数据收集与 SQL](sources/bigquery/README.zh-CN.md)
 
 本项目以 2026 年 4 月报告的最终打印版为准。论文正文从摘要开始，保留参考文献和附录。声明、签名、学号等个人资料已移除。涉及历史数据源的授权范围，请在公开分享前另行核实。
 
@@ -24,6 +24,8 @@ macOS 或 Linux 可使用 `python3.12 reproduce.py --setup`。首次安装缺少
 
 | 内容 | 位置 |
 | --- | --- |
+| BigQuery 历史导出、11,222 项数值核查 | `outputs/bigquery/historical/export_checks.csv` |
+| 用原始汇总 CSV 重估表 2、表 3 的 36 个系数和标准误 | `outputs/bigquery/historical/comparison/coefficient_comparison.csv` |
 | 链上日度面板重建、43 个序列的核对 | `outputs/sources/` |
 | 表 1–3、A3–A7、A10–A13 和完整回归系数 | `outputs/h12/` |
 | 使用重建面板重新估计的结果 | `outputs/h12/rebuilt/` |
@@ -32,6 +34,12 @@ macOS 或 Linux 可使用 `python3.12 reproduce.py --setup`。首次安装缺少
 | 指标说明表 A1a、A1b、A2 及全部原文表格 | [reference](reference/) |
 
 程序重算 18 张实证表并绘制 18 幅图。另 3 张定义与来源说明表直接保留原文。绘图代码采用跨平台字体和版式，原始排版可在论文 PDF 中核对。
+
+## 追溯 BigQuery 数据收集
+
+在根目录运行 `py -3.12 sources/bigquery/pipeline.py` 可查看 SQL 依赖顺序，加上 `--step 01` 可查看逐地址日度净流量的构造。详见[中文数据收集指南](sources/bigquery/README.zh-CN.md)。
+
+一键命令用本地合成样本演算 28 条编号 SQL、12 条诊断 SQL 和 12 条动态生成的单阈值查询。随后读取研究时保留的 9 份日表和 2 份阈值表，核对 366 天、1,830 组尾部估计和 900 个阈值点。从历史汇总 CSV 重估表 2、表 3 后，36 个系数及标准误均与回归面板结果一致到小数点后四位。上海 HHI 的 CSV 精度差异单独保留。
 
 ## 逐项核验示例
 
@@ -50,4 +58,4 @@ macOS 或 Linux 可使用 `python3.12 reproduce.py --setup`。首次安装缺少
 
 上海升级窗口的 HHI 构造计数采用早期导出值，比清理后多 4,731 个实体日，两者的回归样本均为 182 天。表 A6 的基准计数与替代阈值实际计数也有差异，程序同时保留两种口径。详见[上游数据说明](sources/README.md)和[回归设定](h12/README.md)。
 
-**离线复现从归档的汇总数据和指标摘录开始。** 部分原始地址级中间表已经清理，缺少完整的历史标签快照和部分原始查询。现有资料足以重建分析面板、重新估计各模型和生成表图，无法严格从原始区块链逐地址重演当年的全部提取过程。仓库把历史 SQL 与重建示例分开保存。默认程序不会运行收费查询。跨国部分从已核对国家名称的排名和指标数据开始，详见[跨国面板说明](h3/README.md)。
+**离线复现从归档的汇总数据和指标摘录开始。** 本次找回了 15 份研究 SQL，并核实公开标签快照与原文件的 SHA-256 一致。部分原始地址级中间表及当时的余额快照已经清理，因此无法保证今天从公链重新提取会得到逐地址相同的结果。默认程序只进行本地演算和历史导出核验，不调用 BigQuery。跨国部分从已核对国家名称的排名和指标数据开始，详见[跨国面板说明](h3/README.md)。
