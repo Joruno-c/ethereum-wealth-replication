@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 WIN = os.name == "nt"
+PACKAGES = ("numpy", "scipy", "matplotlib", "duckdb", "sqlglot")
 LOCAL = ROOT / ".venv" / ("Scripts/python.exe" if WIN else "bin/python")
 
 
@@ -96,6 +97,21 @@ def check_models():
 
 def summary():
     reg, gap = check_models()
+    history = "bigquery/historical/"
+    terms = read(history + "comparison/coefficient_comparison.csv")
+    count = sum(int(row["comparisons"]) for row in read(history + "export_checks.csv"))
+    require(len(terms) == 36 and count == 11222, "Incomplete historical query checks")
+    def key(row):
+        return tuple(row[k] for k in ("event", "outcome", "spec", "term", "n"))
+    baseline = {key(r): r for r in reg if r["lag"] == "7" and r["spec"] in ("none", "market")
+                and r["outcome"] in ("hhi", "top5", "top10")
+                and r["term"] in ("trend", "post", "post_trend")}
+    require(len(baseline) == 36 and set(baseline) == set(map(key, terms)), "Model keys changed")
+    for row in terms:
+        for field in ("estimate", "se", "adj_r2"):
+            require(math.isclose(float(row["archived_" + field]), float(baseline[key(row)][field]),
+                                 abs_tol=1e-7, rel_tol=1e-8), "Historical model comparison changed")
+    shift = max(abs(float(row["delta_estimate"])) for row in terms)
     lines = [
         "# Replication completed with two known differences", "",
         "The original report appears in [the review copy](../reference/manuscript.pdf).",
@@ -103,6 +119,15 @@ def summary():
         f"The largest absolute coefficient difference between builds is {gap:.3g}.",
         "The run checked 7,876 daily values, 3,648 diagnostic rows and 3,824 diagnostic plot values.",
         "All 114 comparisons against the archived Stata results passed.", "",
+        "## From query outputs to Tables 2 and 3", "",
+        "All 40 workflow SQL files and 12 single-cutoff queries ran on synthetic inputs after translation to DuckDB.",
+        "The SQL test covers the two event windows. It does not query BigQuery or recover historical balances.",
+        f"The [saved exports]({history}export_checks.csv) passed {count:,} numerical checks across 366 days, "
+        "including 1,830 daily tails and 900 grid points.",
+        f"All 36 [coefficients and standard errors]({history}comparison/coefficient_comparison.csv) "
+        f"match at four decimals. The largest absolute coefficient change is {shift:.3g}.",
+        "The [daily comparison](bigquery/historical/comparison/comparison_summary.csv) preserves "
+        "the Shanghai HHI precision and count differences. See the [collection guide](../sources/bigquery/).", "",
         "## Market-controlled changes in daily slope", "",
         "| Event | Outcome | Days | Post × Trend | HAC SE | Slope before | Slope after |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -137,7 +162,7 @@ def summary():
     lines += ["", "See [H3 differences](h3/report_differences.csv), [daily checks](sources/panel_checks.csv), "
               "[H1 and H2 checks](h12/verification.csv) and [figure checks](figures/verification.csv).",
               "", "## Environment", "", "~~~", platform.platform(), "Python " + platform.python_version(),
-              *(p + " " + importlib.metadata.version(p) for p in ("numpy", "scipy", "matplotlib")),
+              *(p + " " + importlib.metadata.version(p) for p in PACKAGES),
               *(OUT / "R-versions.txt").read_text(encoding="utf-8").splitlines(), "~~~", ""]
     (OUT / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")
     print("\nCompleted. See outputs/REPORT.md. Two documented differences in Tables 4 and 5.")
@@ -173,7 +198,7 @@ def main():
     if LOCAL.is_file() and Path(sys.prefix).resolve() != LOCAL.parents[1].resolve():
         execute(LOCAL, "reproduce.py")
         return
-    for package in ("numpy", "scipy", "matplotlib"):
+    for package in PACKAGES:
         try:
             importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
@@ -181,6 +206,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "REPORT.md").unlink(missing_ok=True)
     execute(r, "--vanilla", "setup.R")
+    execute(sys.executable, "sources/bigquery/test_sql.py")
+    execute(sys.executable, "sources/bigquery/check_exports.py")
+    execute(r, "--vanilla", "sources/bigquery/import_panels.R", "--historical")
     execute(r, "--vanilla", "sources/run.R")
     execute(r, "--vanilla", "h12/run.R")
     execute(r, "--vanilla", "h12/run.R", "--rebuilt")
