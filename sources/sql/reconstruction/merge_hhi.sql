@@ -1,3 +1,4 @@
+-- Use recovered step 11 for the study HHI.
 -- Illustrative Merge HHI from positive balances. The archived alternative
 -- tail series and HHI agree on their counts. This alone cannot establish
 -- equality of the underlying balances.

@@ -1,4 +1,4 @@
--- Illustrative Merge adaptation of the Shanghai query. Original Merge query unavailable.
+-- Illustrative Merge adaptation of the Shanghai query. See recovered step 10 for the study workflow.
 CREATE TABLE `eth_work.delta_daily_20220615_20221215` AS
 WITH transfers AS (
   SELECT

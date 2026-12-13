@@ -1,5 +1,5 @@
 -- Illustrative exact-rank query for the archive's Hill variables.
--- The final v2 query and its input snapshots are unavailable.
+-- Use recovered steps 16-17 and 20-21 for the v2 benchmarks.
 -- This query can be very expensive. Restrict dates for a small audit.
 -- Use the appropriate input distribution and dates for each event.
 WITH daily AS (

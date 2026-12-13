@@ -1,4 +1,4 @@
--- Illustrative Merge adaptation of the Shanghai query. Original Merge query unavailable.
+-- Illustrative Merge adaptation of the Shanghai query. See recovered step 09 for the study workflow.
 CREATE TABLE `eth_work.base_balance_asof_20221215_v2` AS
 SELECT
   LOWER(COALESCE(b.address, d.address)) AS address,
