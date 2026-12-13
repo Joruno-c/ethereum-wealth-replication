@@ -2,7 +2,9 @@
 
 **Evidence from Ethereum and Cross-Country Panels** · Replication materials for the April 2026 final report
 
-[Review manuscript](reference/manuscript.pdf) · [中文复现指南](README.zh-CN.md) · [Data construction](sources/README.md) · [Ethereum models](h12/README.md) · [Country panel](h3/README.md) · [Figure guide](figures/README.md)
+**Research and manuscript** · [@Joruno-c](https://github.com/Joruno-c) and [@Lycheenut24](https://github.com/Lycheenut24) jointly conducted the study and wrote the paper.
+
+[Abstract](reference/README.md#abstract) · [Review manuscript](reference/manuscript.pdf) · [中文复现指南](README.zh-CN.md) · [Data construction](sources/README.md) · [Ethereum models](h12/README.md) · [Country panel](h3/README.md) · [Figure guide](figures/README.md)
 
 The package regenerates **18 empirical tables and 18 figures**. Three additional tables document the index inputs, processing rules and variable definitions. All 21 printed tables are available as [reference CSVs](reference/). The verification compares newly computed results with the printed tables and original estimation exports. The report below identifies two discrepancies.
 
@@ -16,7 +18,7 @@ The package regenerates **18 empirical tables and 18 figures**. Three additional
 py -3.12 reproduce.py --setup
 ~~~
 
-For macOS or Linux, use `python3.12 reproduce.py --setup`. The first setup needs access to PyPI and CRAN for missing packages. The tested Python versions are in [requirements.txt](requirements.txt). The R packages used were haven 2.5.4 and sandwich 3.1-1. Setup reuses installed R packages and requests available CRAN releases for missing packages. The run records actual versions. No Stata, Microsoft Office, wallet files, cloud credentials or paid API calls are required.
+For macOS or Linux, use `python3.12 reproduce.py --setup`. The first setup needs access to PyPI and CRAN for missing packages. The tested Python versions are in [requirements.txt](requirements.txt). The R packages used were haven 2.5.4 and sandwich 3.1-1. Setup reuses installed R packages and requests available CRAN releases for missing packages. The run records the R, haven, sandwich and zoo versions in `outputs/R-versions.txt` and the summary report. No Stata, Microsoft Office, wallet files, cloud credentials or paid API calls are required.
 
 For subsequent runs, or an existing environment with the dependencies installed, run **`python reproduce.py`**. On Windows the equivalent is `py -3.12 reproduce.py`. This mode works offline. The analysis writes under `outputs/` and replaces prior generated results with the same filenames. Use `python reproduce.py --verify-only` for a dependency-free SHA-256 check of the supplied data, scripts and reference files.
 
@@ -24,12 +26,14 @@ For subsequent runs, or an existing environment with the dependencies installed,
 
 ## Locate an exhibit
 
+Use the [reference guide](reference/README.md) to compare a printed result with its computed counterpart. For instance, the [Table 2 check](h12/README.md#how-to-check-the-report) traces the Shanghai HHI slope change through both panel builds.
+
 Each calculated table has the name `table_<id>.csv`. A figure has both `Figure_<id>.pdf` and `Figure_<id>.png`. The PDF pages below refer to the review copy, counting the abstract as page 1.
 
 | Exhibit | PDF pages | Content | Output or source |
 | --- | ---: | --- | --- |
 | Tables 1–3 | 19, 21, 24 | Shanghai descriptives and two interrupted time-series analyses | `outputs/h12/` |
-| Tables 4–5 | 31–32 | Complete-case descriptives and two-way fixed effects | `outputs/h3/` |
+| Tables 4–5 | 31 | Complete-case descriptives and two-way fixed effects | `outputs/h3/` |
 | Tables A1a, A1b, A2 | 46–48 | Indicator sources, index rules and variable definitions | [A1a](reference/table_A1a.csv), [A1b](reference/table_A1b.csv), [A2](reference/table_A2.csv) |
 | Tables A3–A7 | 49–51 | HAC lags, controls, pre-trends, alternative tails and placebos | `outputs/h12/` |
 | Tables A8–A9 | 52 | Panel attrition and robustness tests | `outputs/h3/` |
