@@ -1,5 +1,10 @@
-# Keep the checksum manifest valid on every operating system.
+# Keep original line endings on checkout so SHA256SUMS also works on Windows.
 * -text
+
+# Review data exports as text while preserving their exact bytes.
+*.csv diff
+*.sql diff
+
+# Do not attempt line-based diffs or merges for binary research files.
 *.pdf binary
 *.dta binary
-
