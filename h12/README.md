@@ -27,6 +27,11 @@ from this count. It ignores capitalization, grouping commas and whitespace.
 It checks by table, row and column position, skipping descriptive labels.
 Any disagreement stops the run with a nonzero exit code.
 
+**Check Table 2.** In `outputs/h12/verification.csv`, select `table = 2`,
+`row = 3` and `column = hhi_market`. The Shanghai slope change with market
+controls is 0.9319 (HAC standard error 0.0405). Repeat the same filter in
+`outputs/h12/rebuilt/verification.csv` to check the independent panel build.
+
 | Final report | Calculation | Additional files in the output directory |
 | --- | --- | --- |
 | 1 | Shanghai means, sample SDs and R type 7 quantiles | `descriptive_statistics.csv` |
