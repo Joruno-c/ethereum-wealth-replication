@@ -1,4 +1,4 @@
-"""Run the review package from a ZIP extraction or a Git clone."""
+"""Rebuild the study from local inputs and write outputs/REPORT.md."""
 import argparse
 import csv
 import hashlib
@@ -144,9 +144,17 @@ def summary():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--setup", action="store_true", help="Install missing dependencies, then run")
-    parser.add_argument("--verify-only", action="store_true", help="Check integrity without dependencies")
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="With no flags the full analysis runs offline. Use --setup on the first run. "
+               "A successful report documents two known differences in Tables 4 and 5.",
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--setup", action="store_true",
+                      help="Prepare .venv and missing R packages, then run all analyses. "
+                           "Requires Python, R and internet access for missing packages.")
+    mode.add_argument("--verify-only", action="store_true",
+                      help="Check the SHA-256 file list and exit without fitting models or installing packages.")
     args = parser.parse_args()
     os.chdir(ROOT)
     integrity()
@@ -183,4 +191,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
