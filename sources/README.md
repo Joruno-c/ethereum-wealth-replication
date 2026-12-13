@@ -16,6 +16,12 @@ They establish agreement with the model inputs. Reconstructing every historical
 address balance would require snapshots that were removed during the original
 BigQuery cleanup.
 
+**Check the two event windows.** Filter `outputs/sources/panel_checks.csv`
+to `column = realized_vol`. The Shanghai panel covers 182 days and each
+Merge panel covers 184. Compare `max_abs_difference` with `tolerance`
+for each file. To fit the reconstructed series, run
+`Rscript --vanilla h12/run.R --rebuilt` from the repository root.
+
 ## Daily data and transformations
 
 The seven small inputs were extracted from project materials independent of
