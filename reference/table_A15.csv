@@ -1,0 +1,10 @@
+Variable,VIF,Tolerance
+Crypto adoption score,1.033,0.968
+"Financial institutions index, lagged",1.054,0.949
+"Financial markets index, lagged",1.007,0.993
+Log GDP per capita,1.175,0.851
+"Inflation, lagged",1.032,0.969
+"Trade openness, lagged",1.152,0.868
+"Unemployment, lagged",1.076,0.929
+"Urbanization, lagged",1.022,0.979
+"Compulsory education years, lagged",1.009,0.991

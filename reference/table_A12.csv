@@ -1,0 +1,9 @@
+,Pareto alpha Top 5% (x10000),Pareto alpha Top 10% (x10000),Active addresses,ETH return,Realized volatility,USD index,US macro announcement day,Weekend
+Pareto alpha Top 5% (x10000),1.000,,,,,,,
+Pareto alpha Top 10% (x10000),-0.438***,1.000,,,,,,
+Active addresses,-0.082,-0.142*,1.000,,,,,
+ETH return,0.021,-0.082,0.147**,1.000,,,,
+Realized volatility,0.137*,-0.398***,0.243***,0.084,1.000,,,
+USD index,0.248***,-0.019,0.120,-0.090,-0.025,1.000,,
+US macro announcement day,-0.006,0.003,0.061,0.077,0.084,-0.149**,1.000,
+Weekend,-0.004,-0.004,-0.251***,-0.002,-0.248***,0.023,-0.203***,1.000

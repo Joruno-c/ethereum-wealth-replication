@@ -1,0 +1,22 @@
+# Recreated locally
+/outputs/
+/.work/
+/.venv/
+__pycache__/
+*.py[cod]
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+Thumbs.db
+.DS_Store
+~$*
+
+/.r-library/
+/review-package*.zip

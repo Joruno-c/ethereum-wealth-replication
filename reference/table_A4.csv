@@ -1,0 +1,7 @@
+Event window,Outcome,No controls,Market controls,Full controls
+Shanghai Upgrade,H1 scaled HHI,0.9224*** (0.0456),0.9319*** (0.0405),0.9271*** (0.0401)
+Shanghai Upgrade,H2 Pareto alpha Top 5%,0.6121*** (0.1422),0.5858*** (0.1254),0.5766*** (0.1217)
+Shanghai Upgrade,H2 Pareto alpha Top 10%,0.4211*** (0.1276),0.3784*** (0.1166),0.3803*** (0.1197)
+The Merge / PoS transition,H1 scaled HHI,0.3807*** (0.0774),0.3712*** (0.0887),0.3524*** (0.0869)
+The Merge / PoS transition,H2 Pareto alpha Top 5%,5.4539** (2.1524),12.2513*** (1.9741),11.3287*** (2.1059)
+The Merge / PoS transition,H2 Pareto alpha Top 10%,4.8768*** (0.5113),6.8751*** (0.9112),6.9395*** (0.8955)

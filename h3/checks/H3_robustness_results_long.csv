@@ -1,0 +1,7 @@
+test,model,keyvar,controls,sample_rule,b,se,p,stars,obs,countries,r2,country_fe,year_fe
+Common sample,(1) FE only,ca_score,No FD or macro controls,Full-model common sample,.0019255416333603,.0009921454246384,.0542376873433492,*,673,145,.9944689011885038,Yes,Yes
+Common sample,(2) + FD controls,ca_score,Lagged FI and FM controls,Full-model common sample,.0017868469014164,.0009940725482694,.0743514767480404,*,673,145,.9945519598049237,Yes,Yes
+Common sample,(3) + Macro controls,ca_score,Lagged FI/FM and macro controls,Full-model common sample,.0019371858272461,.0010050723381709,.0558974428363705,*,673,145,.9946247998950488,Yes,Yes
+Lagged CA,(1) FE only,ca_score_l1,No FD or macro controls,Model-specific lagged-CA sample,.001685528022668,.0007194543217261,.0204111216614596,**,577,156,.9960776882782351,Yes,Yes
+Lagged CA,(2) + FD controls,ca_score_l1,Lagged FI and FM controls,Model-specific lagged-CA sample,.0015472612905508,.0007193465184081,.0330418203934612,**,575,155,.9961010972617542,Yes,Yes
+Lagged CA,(3) + Macro controls,ca_score_l1,Lagged FI/FM and macro controls,Model-specific lagged-CA sample,.0017554897771121,.0008566989197474,.0423438019357624,**,518,139,.9961740779476567,Yes,Yes

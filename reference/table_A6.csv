@@ -1,0 +1,11 @@
+Event window,Indicator,Post,Post × Trend,Daily obs.,Construction count
+Shanghai Upgrade,Top 1% ETH share (x10000),-0.3452 (0.7095),-0.0152 (0.0161),182,"170,968,068"
+Shanghai Upgrade,Top 0.5% ETH share (x10000),1.1854 (0.9905),0.0087 (0.0247),182,"85,484,076"
+Shanghai Upgrade,Top 0.1% ETH share (x10000),6.1609 (4.3133),0.0963 (0.0737),182,"17,096,893"
+Shanghai Upgrade,Tail HHI among top 1% (x10000),-0.5605 (0.4594),0.1717*** (0.0138),182,"170,968,068"
+Shanghai Upgrade,Tail HHI among top 5% (x10000),-0.5320 (0.4451),0.1665*** (0.0134),182,"854,839,951"
+The Merge / PoS transition,Top 1% ETH share (x10000),-2.4719 (3.3830),-0.3499** (0.1358),184,"155,293,123"
+The Merge / PoS transition,Top 0.5% ETH share (x10000),-2.4069 (4.8068),-0.2553 (0.1902),184,"77,646,606"
+The Merge / PoS transition,Top 0.1% ETH share (x10000),2.6415 (8.7781),0.0447 (0.3298),184,"15,529,399"
+The Merge / PoS transition,Tail HHI among top 1% (x10000),10.6577*** (3.6792),0.3702*** (0.0903),184,"155,293,123"
+The Merge / PoS transition,Tail HHI among top 5% (x10000),10.3233*** (3.5734),0.3577*** (0.0878),184,"776,465,263"

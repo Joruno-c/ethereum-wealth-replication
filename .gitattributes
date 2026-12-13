@@ -1,0 +1,5 @@
+# Keep the checksum manifest valid on every operating system.
+* -text
+*.pdf binary
+*.dta binary
+

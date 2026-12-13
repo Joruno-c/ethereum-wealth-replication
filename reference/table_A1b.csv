@@ -1,0 +1,12 @@
+Raw indicator,Missing rule,Winsor.,Norm.,PCA / aggregation block,Final index
+Commercial bank branches,Forward-fill by country; remaining missing raw values set to zero,Global 5th/95th pct.,Positive min-max,FIA PCA with ATMs; then FI aggregation,FI_star_L1
+Automated teller machines (ATMs),Forward-fill by country; remaining missing raw values set to zero,Global 5th/95th pct.,Positive min-max,FIA PCA with bank branches; then FI aggregation,FI_star_L1
+Domestic credit to private sector by banks,Forward-fill by country; remaining missing raw values set to zero,Global 5th/95th pct.,Positive min-max,FID PCA with pension fund assets; then FI aggregation,FI_star_L1
+Pension fund assets,Annual values preferred; Q4 fallback; forward-fill by country; remaining missing raw values set to zero,Global 5th/95th pct.,Positive min-max,FID PCA with private bank credit; then FI aggregation,FI_star_L1
+Constructed net interest margin measure,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Inverse min-max,"FIE PCA with spread, ROA, and ROE; then FI aggregation",FI_star_L1
+Lending-deposit spread,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Inverse min-max,"FIE PCA with constructed NIM, ROA, and ROE; then FI aggregation",FI_star_L1
+Return on assets,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Positive min-max,"FIE PCA with constructed NIM, spread, and ROE; then FI aggregation",FI_star_L1
+Return on equity,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Positive min-max,"FIE PCA with constructed NIM, spread, and ROA; then FI aggregation",FI_star_L1
+Market capitalization of listed domestic companies,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Positive min-max,FMD PCA with stocks traded; then FM aggregation,FM_star_L1
+"Stocks traded, total value",Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Positive min-max,FMD PCA with market capitalization; then FM aggregation,FM_star_L1
+Stock-market turnover ratio,Forward-fill by country; remaining missing normalized scores set to zero,Global 5th/95th pct.,Positive min-max,Single-indicator FME; then FM aggregation,FM_star_L1

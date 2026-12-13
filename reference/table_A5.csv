@@ -1,0 +1,7 @@
+Event window,Outcome,Restrictions,F statistic,df1,df2,p-value,Decision
+Shanghai Upgrade,H1 scaled HHI,11,438.4407,11,143,0,Reject
+Shanghai Upgrade,H2 Pareto alpha Top 5%,11,84.16356,11,143,0,Reject
+Shanghai Upgrade,H2 Pareto alpha Top 10%,11,145.2606,11,143,0,Reject
+The Merge / PoS transition,H1 scaled HHI,11,66.32791,11,143,0,Reject
+The Merge / PoS transition,H2 Pareto alpha Top 5%,11,146.4083,11,143,0,Reject
+The Merge / PoS transition,H2 Pareto alpha Top 10%,11,336.8089,11,143,0,Reject

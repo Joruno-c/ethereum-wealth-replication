@@ -1,0 +1,4 @@
+Model,Specification,Years,Countries,Observations,Full coverage countries,Min years,Median years,Panel type,Sample loss
+(1) FE only,Country and year fixed effects,2020-2024,171,762,133,1,5.0,Unbalanced,"Baseline availability of wealth Gini, crypto adoption score, country, and year"
+(2) + FD controls,Country and year fixed effects plus lagged financial-development controls,2020-2024,170,759,133,1,5.0,Unbalanced,Missing lagged FI/FM controls relative to Model 1: FI=3; FM=3
+(3) + Macro controls,Country and year fixed effects plus lagged financial-development and macro controls,2020-2024,145,673,119,1,5.0,Unbalanced,Missing macro controls relative to Model 2: lngdp=4; inflation_rate_l1=3; trade_gdp_ratio_l1=56; unemployment_rate_l1=14; urbanization_rate_l1=0; compulsory_edu_years_l1=25;

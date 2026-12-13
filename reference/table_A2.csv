@@ -1,0 +1,17 @@
+Variable,Description,Unit or scale,Source or construction
+Scaled HHI,Entity-level Herfindahl-Hirschman index computed from positive ETH balance shares.,"HHI × 10,000",Cleaned daily entity-balance panel
+"Pareto alpha, top 5%",Hill-estimated Pareto-tail parameter using the top 5% positive-balance entities.,"Alpha × 10,000",Daily tail construction from entity balances
+"Pareto alpha, top 10%",Hill-estimated Pareto-tail parameter using the top 10% positive-balance entities.,"Alpha × 10,000",Daily tail construction from entity balances
+Post,Indicator equal to one on and after the event date.,0/1,Shanghai and Merge event dates
+Trend,Sequential daily index beginning on the first day of each event window.,Daily index,Constructed by event window
+Post × Trend,Interaction between Post and Trend; captures the post-event slope shift.,Daily index interaction,Constructed from event variables
+ETH return,Daily ETH return used as a market control.,Daily return,Project market-control data
+Realized volatility,Daily realized volatility used as a market control.,Daily volatility,Project market-control data
+USD index,U.S. dollar index level.,Index level,Project market-control data
+Weekend,Indicator for Saturday or Sunday.,0/1,Calendar construction
+Active address count,Daily active-address count; used only in sensitivity specifications.,Count,Project on-chain activity data
+ca_score,"Rank-based normalized cryptocurrency adoption score constructed from annual Chainalysis country rankings. For each year, CA_{c,t} = 1 - (r_{c,t} - 1)/(N_t - 1). Higher values indicate higher relative adoption within the year.",0–1 score,Chainalysis annual country rankings; country names harmonized and mapped to ISO3; observations without valid ISO3 country codes dropped; 2020 “Among lowest” group assigned tied average rank.
+wealth_gini,WID country-year Gini indicator for wealth; metadata variable code ghweal999j; metadata percentile group p0p100; data-sheet indicator GINI; data-sheet percentile field pall.,0–1 Gini coefficient,World Inequality Database; downloaded from wid.world on 14-04-2026 at 16:33:35
+fi_star_l1,Lagged financial-institutions control index.,Standardized index,World Bank/IMF components; project construction
+fm_star_l1,Lagged financial-markets control index.,Standardized index,World Bank/IMF components; project construction
+Macro controls,"Lagged GDP per capita, inflation, trade openness, unemployment, urbanization, and compulsory education years.",Levels or rates,Project country-year panel

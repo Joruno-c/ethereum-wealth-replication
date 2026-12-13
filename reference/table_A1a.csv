@@ -1,0 +1,12 @@
+Raw indicator,Sub-dimension,Source,Unit,Direction
+Commercial bank branches,FIA: financial institutions access,IMF Financial Access Survey; file: Bank.csv; dataset tag IMF.STA:FAS(4.0.0),"Per 100,000 adults",Positive
+Automated teller machines (ATMs),FIA: financial institutions access,IMF Financial Access Survey; file: ATM.csv; dataset tag IMF.STA:FAS(4.0.0),"Per 100,000 adults",Positive
+Domestic credit to private sector by banks,FID: financial institutions depth,World Bank/WDI-style file: Bank credit to private.xlsx; series FD.AST.PRVT.GD.ZS,Percent of GDP,Positive
+Pension fund assets,FID: financial institutions depth,IMF Financial Soundness Indicators; file: Pension.csv; dataset tag IMF.STA:FSIC(13.0.1),Percent of GDP,Positive
+Constructed net interest margin measure,FIE: financial institutions efficiency,"IMF Financial Soundness Indicators; source workbook IMF.STA:FSIC(13.0.1), file: nim.xlsx; constructed from the interest margin and average total asset worksheets",Percent,Inverse
+Lending-deposit spread,FIE: financial institutions efficiency,IMF Financial Soundness Indicators; file: spread.xlsx; dataset tag IMF.STA:FSIC(13.0.1),Basis points / source numeric units,Inverse
+Return on assets,FIE: financial institutions efficiency,IMF Financial Soundness Indicators; file: roa.xlsx; dataset tag IMF.STA:FSIC(13.0.1),Percent,Positive
+Return on equity,FIE: financial institutions efficiency,IMF Financial Soundness Indicators; file: roe.xlsx; dataset tag IMF.STA:FSIC(13.0.1),Percent,Positive
+Market capitalization of listed domestic companies,FMD: financial markets depth,World Bank/WDI-style file: mc.xls; series CM.MKT.LCAP.GD.ZS,Percent of GDP,Positive
+"Stocks traded, total value",FMD: financial markets depth,World Bank/WDI-style file: Stocks traded to GDP.xlsx; series CM.MKT.TRAD.GD.ZS,Percent of GDP,Positive
+Stock-market turnover ratio,FME: financial markets efficiency,World Bank/WDI-style file: str.xls; series CM.MKT.TRNR,Percent,Positive

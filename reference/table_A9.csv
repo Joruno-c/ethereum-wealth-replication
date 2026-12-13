@@ -1,0 +1,7 @@
+Robustness check,Model,Key variable,Coefficient (SE),p-value,Observations,Countries,R-squared,Sample rule
+Common sample,(1) FE only,ca_score,0.00193* (0.00099),0.054,673,145,0.994,Full-model common sample
+Common sample,(2) + FD controls,ca_score,0.00179* (0.00099),0.074,673,145,0.995,Full-model common sample
+Common sample,(3) + Macro controls,ca_score,0.00194* (0.00101),0.056,673,145,0.995,Full-model common sample
+Lagged CA,(1) FE only,ca_score_l1,0.00169** (0.00072),0.020,577,156,0.996,Model-specific lagged-CA sample
+Lagged CA,(2) + FD controls,ca_score_l1,0.00155** (0.00072),0.033,575,155,0.996,Model-specific lagged-CA sample
+Lagged CA,(3) + Macro controls,ca_score_l1,0.00176** (0.00086),0.042,518,139,0.996,Model-specific lagged-CA sample
