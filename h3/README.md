@@ -6,6 +6,8 @@ The [original Table 5](original/H3.do) and [Table A9](original/H3_robustness_ana
 
 ## Results and verification
 
+**Check Table 5, column 3.** In `outputs/h3/estimates.csv`, filter to `Baseline`, `(3) + Macro controls` and `ca_score`. The 673 observations cover 145 countries. The estimate rounds to 0.00194 with a clustered standard error of 0.001005. Use the same filters in `check_stata.csv` to compare all six fields with the [original results](checks/).
+
 | Report item | Generated CSV | Calculation |
 | --- | --- | --- |
 | Tables A1a–A1b, Figure 7 inputs | `winsorization`, `pca_weights`, `FI`, `FM` | Component transformations and index construction |
