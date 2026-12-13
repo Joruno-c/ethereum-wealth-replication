@@ -10,7 +10,8 @@ for (pkg in pkgs) {
   if (!requireNamespace(pkg, quietly = TRUE))
     stop("Missing R package ", pkg, ". Run python reproduce.py --setup with internet access.")
 }
-versions <- c(R.version.string, paste(pkgs, vapply(pkgs, function(p) as.character(packageVersion(p)), "")))
+# Record the time-series dependency used by sandwich alongside the direct packages.
+record <- c(pkgs, "zoo")
+versions <- c(R.version.string, paste(record, vapply(record, function(p) as.character(packageVersion(p)), "")))
 writeLines(versions, "outputs/R-versions.txt")
 print(versions)
-
