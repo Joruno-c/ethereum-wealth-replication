@@ -2,6 +2,8 @@
 
 Run `python figures/run.py` after `Rscript --vanilla h12/run.R`. Each figure is written as PDF and PNG to `outputs/figures/`. Figure numbers follow the [print manuscript](../reference/manuscript.pdf). The drawings have been re-typeset in Matplotlib. Font metrics, layouts and histogram bin edges can vary from the Word figures.
 
+**Check Figure A8.** Open `outputs/figures/h2_pre_event_ks_by_cutoff.csv` and sort by `ks_stat`. The smallest value is 0.04757 at the 1% cutoff. The `ks_stat` row in `outputs/figures/verification.csv` compares all 12 plotted points against the [archived series](../reference/diagnostics/h2_pre_event_ks_by_cutoff.csv).
+
 | Figure | Data and calculation |
 | --- | --- |
 | 1 | Date ranges of the two panels and the institutional event dates |
