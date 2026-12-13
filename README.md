@@ -4,7 +4,7 @@
 
 **Research and manuscript** · [@Joruno-c](https://github.com/Joruno-c) and [@Lycheenut24](https://github.com/Lycheenut24) jointly conducted the study and wrote the paper.
 
-[Abstract](reference/README.md#abstract) · [Review manuscript](reference/manuscript.pdf) · [中文复现指南](README.zh-CN.md) · [Data construction](sources/README.md) · [Ethereum models](h12/README.md) · [Country panel](h3/README.md) · [Figure guide](figures/README.md)
+[Abstract](reference/README.md#abstract) · [Review manuscript](reference/manuscript.pdf) · [中文复现指南](README.zh-CN.md) · [BigQuery collection and SQL](sources/bigquery/) · [Daily data](sources/README.md) · [Ethereum models](h12/README.md) · [Country panel](h3/README.md) · [Figure guide](figures/README.md)
 
 The package regenerates **18 empirical tables and 18 figures**. Three additional tables document the index inputs, processing rules and variable definitions. All 21 printed tables are available as [reference CSVs](reference/). The verification compares newly computed results with the printed tables and original estimation exports. The report below identifies two discrepancies.
 
@@ -48,6 +48,8 @@ The manuscript is the academic body of the print version, with figures, referenc
 
 | Stage | Rebuilt from | Verification |
 | --- | --- | --- |
+| [SQL logic](sources/bigquery/) | Synthetic addresses, labels, transfers and transactions | 28 numbered statements and 12 diagnostic queries plus 12 generated cutoff queries translated and run locally in DuckDB |
+| [Historical query exports](sources/bigquery/HISTORY.md) | Nine saved daily CSVs and two K-grids | 11,222 checks covering 366 days. All 36 baseline coefficients and standard errors match to four decimals |
 | [Daily inputs](sources/) | Daily HHI and Hill exports, price ratios and calendar inputs | 7,876 values across 43 series checked against three archived panels, plus 3,648 rows of diagnostic inputs |
 | [H1 and H2](h12/) | Archived panels and, separately, reconstructed daily panels | Both fits match all 444 nonempty result cells in 12 tables. The two fits also agree on coefficients, standard errors and adjusted R² within tolerance |
 | [H3](h3/) | Eight country-coded extracts, including adoption ranks, wealth, financial indicators and macro controls | Nine models, 114 checks against historical Stata results. The three baseline samples contain 762, 759 and 673 observations |
@@ -66,6 +68,8 @@ The runner retains the independent estimates and writes both differences to `out
 
 ## Scope of replication
 
-The reproducible starting point is the set of **archived research extracts**. The scripts reconstruct the estimation panels and rerun the analyses offline. Historical address-level balances, some original extraction queries and a frozen third-party label map were unavailable for exact raw-chain reconstruction. The [SQL archive](sources/sql/) separates historical queries from illustrative replacements. Repeating them against current data can give different results and may incur cloud charges. The main command never runs them.
+The empirical replication begins with **archived research extracts**. To follow the upstream work, run `python sources/bigquery/pipeline.py` for the query order and `python sources/bigquery/pipeline.py --step 01` for the first query. The [collection guide](sources/bigquery/) traces the public Ethereum tables through entity construction, HHI, exact-rank Hill estimates and the two regression exports. It identifies 15 recovered research queries and separates the new exports from the historical workflow.
+
+The public label snapshot matches the research digest. The original address balance snapshots and some intermediate tables are unavailable. Repeating the SQL against current public data can produce different aggregates and incur substantial charges. The main command runs local tests only. The [historical comparison](sources/bigquery/HISTORY.md) records CSV rounding differences separately from the two printed-table discrepancies.
 
 The country data start with selected indicator series and the original country/rank harmonization. Optional extraction scripts document how the research files were reduced. Unused workbook content, complete vendor downloads, identity mappings, account credentials and personal records are excluded. This copy is intended for academic review. No additional redistribution rights to third-party data are granted by this repository.
