@@ -1,6 +1,8 @@
 # 论文复现指南
 
-[英文说明与表图页码](README.md) · [论文正文及附录](reference/manuscript.pdf) · [原文表格](reference/)
+**研究与论文贡献者**　[@Joruno-c](https://github.com/Joruno-c) 和 [@Lycheenut24](https://github.com/Lycheenut24) 共同完成研究和论文撰写。
+
+[英文说明与表图页码](README.md) · [论文正文及附录](reference/manuscript.pdf) · [摘要与表格核验指南](reference/README.md)
 
 本项目以 2026 年 4 月报告的最终打印版为准。论文正文从摘要开始，保留参考文献和附录。声明、签名、学号等个人资料已移除。涉及历史数据源的授权范围，请在公开分享前另行核实。
 
@@ -30,6 +32,12 @@ macOS 或 Linux 可使用 `python3.12 reproduce.py --setup`。首次安装缺少
 | 指标说明表 A1a、A1b、A2 及全部原文表格 | [reference](reference/) |
 
 程序重算 18 张实证表并绘制 18 幅图。另 3 张定义与来源说明表直接保留原文。绘图代码采用跨平台字体和版式，原始排版可在论文 PDF 中核对。
+
+## 逐项核验示例
+
+- **表 2**　在 `outputs/h12/verification.csv` 和 `outputs/h12/rebuilt/verification.csv` 分别筛选 `table = 2`、`row = 3`、`column = hhi_market`。两条路径的上海升级斜率变化均为 0.9319，标准误为 0.0405。
+- **表 5**　在 `outputs/h3/estimates.csv` 中筛选 `Baseline`、`(3) + Macro controls` 和 `ca_score`。该列使用 145 个国家的 673 条记录，系数为 0.00194。
+- **图 A8**　将 `outputs/figures/h2_pre_event_ks_by_cutoff.csv` 按 `ks_stat` 升序排列。最小值约为 0.04757，对应 1% 的尾部阈值。
 
 ## 审查时需注意
 
