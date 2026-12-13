@@ -1,5 +1,10 @@
 # How the daily Ethereum panels were assembled
 
+For the original data collection, see [BigQuery from traces to regressions](bigquery/README.md)
+and [中文数据收集指南](bigquery/README.zh-CN.md). The main runner checks the SQL
+on synthetic data and refits the baseline models from [historical CSVs](bigquery/HISTORY.md).
+The separate R check described below uses the seven normalized daily inputs.
+
 From the repository root, run `Rscript --vanilla sources/run.R`. This requires
 R and **haven**. The offline check uses the daily aggregates in `sources/data`.
 It rebuilds the model variables **before** reading the three archived Stata
@@ -65,9 +70,10 @@ HHI count matches the earlier `hhi_entity_20230112_20230712.csv` series. The
 count accompanying the final HHI is lower by 4,731. The regression uses the
 final HHI and one observation per day. Changing the count alone leaves all
 coefficients unchanged. The Merge alternative-tail population differs from the
-benchmark Hill population by 875,839 entity-days. The exports do not establish
-the exact reason for that gap. Neither population should be silently substituted
-for the other.
+benchmark Hill population by 875,839 entity-days. The recovered [Merge HHI](sql/recovered/11_hhi_daily_20220615_20221215_entity_clean_final.sql)
+removes protocol names and aggregates by entity ID. The [Hill distribution](sql/recovered/20_entity_daily_balance_clean_20220615_20221215_v2.sql)
+uses ID, name and label without those exclusions. The missing address tables
+prevent attributing the gap to particular addresses. Both populations are retained.
 
 The supplementary cutoffs use approximate quantile thresholds and include
 balances tied at those thresholds. They can differ from the benchmark
@@ -75,43 +81,17 @@ exact-rank counts even at the same nominal cutoff. The 20 export checks
 verify dates, ranges, denominators and, where available, alpha times xi.
 The archived HHI, xi, share and histogram inputs remain aggregates.
 
-## Optional BigQuery audit
+## Reproducing the data collection
 
-These SQL files document the upstream workflow. **They were not run in the
-reviewer test.** Execution can process billions of rows and incur substantial
-charges. Review the queries and estimated costs first. The archive uses a new
-empty dataset named `eth_work` in the executing project, in the same location
-as the public Ethereum tables. Project identifiers and job metadata were
-removed. Table creation statements fail if a destination exists.
+The [collection guide](bigquery/README.md) gives dependencies, data definitions,
+commands, historical evidence and limitations for each stage. The offline
+runner tests the 28 numbered queries, 12 [diagnostic queries](sql/diagnostics/)
+and 12 generated single-cutoff queries on synthetic inputs. It separately
+compares nine complete daily CSVs and two K-grids with the archived results.
+New cloud data can enter through the [two export queries](sql/exports/) and
+[regression importer](bigquery/IMPORT.md).
 
-1. [sql/archive](sql/archive) holds the latest available Shanghai statements
-   from the project query history (01–06) and the saved Merge interval query
-   (07). Queries 01–03 use `bigquery-public-data.crypto_ethereum` traces, blocks
-   and balances to reconstruct the event-window anchor and daily changes.
-   Query 04 counts distinct senders and recipients of successful transactions.
-   The trace filters used within and after the window differ. The post-window
-   query uses the current UTC date and the balance table can change over time.
-2. Queries 05–07 need `eth_work.entity_map_from_combinedalllabels_prelim`.
-   The optional Python 3 command
-   `python sources/make_map.py combinedAllLabels.json /private/path/map.csv`
-   accepts a separately obtained label snapshot. Import its CSV as four STRING
-   columns with a header. The script lowercases addresses, keeps the first
-   record for each normalized address, and uses the lowercased name or the
-   first label as the entity key. All 29,772 rows matched the four relevant
-   columns of the archived map in a local check. The script records the input
-   SHA-256. No identity map or cloud login is distributed. A label shared by
-   many addresses can pool unrelated holders.
-3. Query 05 reconstructs the Shanghai HHI using changes in balances and
-   squared balances. Its change terms do not explicitly truncate reconstructed
-   negative balances. Query 06 constructs positive-balance intervals under a
-   separate filter. Query 07 requires the 2022 anchor and daily changes.
-4. [sql/diagnostics](sql/diagnostics) holds the original alternate-share,
-   tail-HHI, histogram and cutoff-grid queries. The archived diagnostic CSVs
-   preserve the original runs of approximate quantiles.
-5. [sql/reconstruction](sql/reconstruction) contains illustrative replacements
-   for missing queries. Files 01–04 adapt the Shanghai extraction to the Merge.
-   `merge_hhi.sql` shows the HHI formula on positive intervals.
-   `exact_tail.sql` illustrates exact ranks for a chosen input population.
-   The final benchmark v2 extraction queries and original address-level
-   intermediate tables were unavailable. These examples do not guarantee
-   identical raw-chain results.
+The [label adapter](make_map.py) can retrieve the digest-verified research
+snapshot. No labels, credentials or cloud project IDs are needed for the
+offline run. Historical address balances are missing. The public tables change,
+and rerunning the collection can consume substantial cloud resources.
